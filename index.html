@@ -998,7 +998,7 @@
               integrations. Based in Buldhana, Maharashtra; open to remote and relocation.</p>
             <div class="facts">
               <div class="fact"><strong>3+</strong><span>Internships</span></div>
-              <div class="fact"><strong>20+</strong><span>Repositories</span></div>
+              <div class="fact"><strong>14+</strong><span>Projects</span></div>
               <div class="fact"><strong>2023</strong><span>Started B.E.</span></div>
             </div>
           </div>
@@ -1018,7 +1018,7 @@
         <div class="project-controls" role="tablist" aria-label="Filter projects by category" id="project-tabs"></div>
         <div id="projects-container" aria-live="polite"></div>
         <div class="projects-footer">
-          <span>Public repos link directly to GitHub. Private repos are available as demos on request.</span>
+          <span>All listed repositories are public and link directly to GitHub.</span>
           <a href="https://github.com/ShlokRathi29" target="_blank" rel="noopener noreferrer">github.com/ShlokRathi29 ↗</a>
         </div>
       </div>
@@ -1110,33 +1110,6 @@
           desc: 'College mini project focused on optical character recognition (OCR) for extracting medicine details.',
           github: 'https://github.com/ShlokRathi29/Medicine_OCR_System'
         },
-        {
-          name: 'India-crime-analysis',
-          category: 'ai',
-          categoryLabel: 'Data Analysis',
-          stack: ['Python'],
-          visibility: 'public',
-          desc: 'Data analysis project exploring crime trends and datasets across India.',
-          github: 'https://github.com/ShlokRathi29/India-crime-analysis'
-        },
-        {
-          name: 'Broker-data',
-          category: 'ai',
-          categoryLabel: 'Data Processing',
-          stack: ['Python'],
-          visibility: 'public',
-          desc: 'Python project for handling, analyzing, and processing broker data.',
-          github: 'https://github.com/ShlokRathi29/Broker-data'
-        },
-        {
-          name: 'midas-voice-agent',
-          category: 'ai',
-          categoryLabel: 'Voice AI',
-          stack: ['Voice Agent', 'Fork'],
-          visibility: 'private',
-          tier: 'utility',
-          desc: 'Voice agent project forked from raunakinnani05-oss/midas-voice-agent.'
-        },
 
         // IoT, Systems, Security & Hackathons
         {
@@ -1172,15 +1145,6 @@
           desc: 'Hackathon-winning project forked from UnsettledAverage73/fusion-hackathon.',
           github: 'https://github.com/ShlokRathi29/codeforge',
           live: 'https://pingu-beta.vercel.app'
-        },
-        {
-          name: 'predictive_maintainance_system',
-          category: 'iot',
-          categoryLabel: 'Hackathon · Systems',
-          stack: ['C++'],
-          visibility: 'public',
-          desc: 'Hackathon project implementing a predictive maintenance system in C++.',
-          github: 'https://github.com/ShlokRathi29/predictive_maintainance_system'
         },
         {
           name: 'AES-256',
@@ -1255,36 +1219,8 @@
           github: 'https://github.com/ShlokRathi29/Colour-matcher',
           live: 'https://colour-matcher-dx2u7kdc7-shlokrathi29s-projects.vercel.app/'
         },
-        {
-          name: 'uaiapi',
-          category: 'web',
-          categoryLabel: 'API · Utility',
-          stack: ['API'],
-          visibility: 'public',
-          tier: 'utility',
-          desc: 'Backend API repository paired with the UAIweb frontend.',
-          github: 'https://github.com/ShlokRathi29/uaiapi'
-        },
-        {
-          name: 'UAIweb',
-          category: 'web',
-          categoryLabel: 'Web Frontend',
-          stack: ['TypeScript'],
-          visibility: 'private',
-          tier: 'utility',
-          desc: 'Web frontend repository paired with uaiapi.'
-        },
-        {
-          name: 'To-Do',
-          category: 'web',
-          categoryLabel: 'Utility',
-          stack: ['Task App'],
-          visibility: 'private',
-          tier: 'utility',
-          desc: 'Task management project.'
-        },
 
-        // Portfolio, Freelance & Internship Work
+        // Portfolio & Freelance Work
         {
           name: 'Close-to-nature',
           category: 'portfolio',
@@ -1400,8 +1336,8 @@
             </div>
             <div class="project-group">
               <div class="group-header">
-                <h3 class="group-title muted">Utilities &amp; Private Repositories</h3>
-                <span class="group-sub">${utilities.length} repos</span>
+                <h3 class="group-title muted">Utilities</h3>
+                <span class="group-sub">${utilities.length} ${utilities.length === 1 ? 'repo' : 'repos'}</span>
               </div>
               <div class="project-grid compact">${utilities.map((p, i) => renderCard(p, i)).join('')}</div>
             </div>
