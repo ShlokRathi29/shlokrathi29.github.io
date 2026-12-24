@@ -350,80 +350,360 @@
       margin-top: 4px
     }
 
-    .project-list {
-      border-top: 1px solid var(--line)
-    }
-
-    .project {
-      display: grid;
-      grid-template-columns: 62px minmax(180px, .8fr) 1.3fr minmax(130px, .65fr) 24px;
-      gap: 22px;
-      align-items: center;
-      padding: 23px 3px;
+    .project-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 36px;
       border-bottom: 1px solid var(--line);
-      text-decoration: none;
-      transition: padding .25s, background .25s
+      padding-bottom: 20px
     }
 
-    .project:hover {
-      padding-left: 14px;
-      padding-right: 14px;
-      background: #ffffff05
+    .filter-tab {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+      font: 11px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color .2s, border-color .2s, background .2s, transform .2s
     }
 
-    .project-num,
-    .project-kind {
+    .filter-tab:hover {
+      color: var(--paper);
+      border-color: #555a4f;
+      transform: translateY(-1px)
+    }
+
+    .filter-tab[aria-selected="true"] {
+      background: var(--acid);
+      color: var(--bg);
+      border-color: var(--acid);
+      font-weight: 500
+    }
+
+    .filter-tab .tab-count {
+      opacity: .72;
+      font-size: 10px
+    }
+
+    .project-group {
+      margin-bottom: 48px
+    }
+
+    .project-group:last-child {
+      margin-bottom: 0
+    }
+
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px
+    }
+
+    .group-title {
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--paper);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .group-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--acid);
+      display: inline-block
+    }
+
+    .group-title.muted::before {
+      background: var(--muted)
+    }
+
+    .group-sub {
       font: 10px var(--mono);
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .project-grid.featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px
+    }
+
+    .project-grid.compact {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 24px;
+      overflow: hidden;
+      transition: transform .25s cubic-bezier(.2, .7, .2, 1), border-color .25s ease, background .25s ease, box-shadow .25s ease
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: var(--acid);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #e1261c66;
+      background: #1b1d19;
+      box-shadow: 0 18px 36px #00000040
+    }
+
+    .project-card:hover::before {
+      transform: scaleX(1)
+    }
+
+    .project-card.is-featured {
+      padding: 28px;
+      background: linear-gradient(180deg, #191c18 0%, #141613 100%);
+      border-color: #3a3f36
+    }
+
+    .project-card.is-featured::before {
+      transform: scaleX(.22);
+      opacity: .9
+    }
+
+    .project-card.is-featured:hover::before {
+      transform: scaleX(1)
+    }
+
+    .project-card.is-private {
+      border-style: dashed;
+      background: #141613
+    }
+
+    .project-card.is-private:hover {
+      border-color: #555a4f
+    }
+
+    .project-card.is-private::before {
+      background: var(--muted)
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap
+    }
+
+    .card-cat {
+      font: 10px var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
       color: var(--muted)
     }
 
-    .project-name {
-      font-size: clamp(17px, 2vw, 24px);
-      font-weight: 600;
-      letter-spacing: -.045em
+    .card-flags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap
     }
 
-    .project-desc {
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 470px
-    }
-
-    .project-kind {
-      color: var(--acid);
+    .flag {
+      font: 9.5px var(--mono);
+      letter-spacing: .06em;
       text-transform: uppercase;
-      letter-spacing: .08em
-    }
-
-    .project-arrow {
-      font-size: 19px;
+      padding: 3px 7px;
+      border: 1px solid var(--line);
       color: var(--muted);
-      transition: color .2s, transform .2s
+      background: #10110f99
     }
 
-    .project:hover .project-arrow {
+    .flag.featured {
+      border-color: #e1261c66;
+      color: var(--orange);
+      background: #e1261c14
+    }
+
+    .flag.winner {
+      border-color: #d9a44180;
+      color: #f3c969;
+      background: #d9a44118
+    }
+
+    .flag.live {
+      border-color: #5ca66e75;
+      color: #8fd19e;
+      background: #5ca66e14
+    }
+
+    .flag.private {
+      border-color: #4a4f45;
+      color: #a8aca0
+    }
+
+    .card-title {
+      font-size: clamp(19px, 1.9vw, 23px);
+      font-weight: 600;
+      letter-spacing: -.04em;
+      margin: 0 0 10px;
+      color: var(--paper);
+      word-break: break-word
+    }
+
+    .project-card.is-featured .card-title {
+      font-size: clamp(22px, 2.3vw, 28px)
+    }
+
+    .card-desc {
+      font-size: 13px;
+      line-height: 1.68;
+      color: #a7aba0;
+      margin: 0 0 18px;
+      flex: 1
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px
+    }
+
+    .tech-pill {
+      font: 10px var(--mono);
+      color: #c8cbc0;
+      background: #10110f;
+      border: 1px solid var(--line);
+      padding: 4px 9px;
+      letter-spacing: .04em
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid #262a24
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font: 10.5px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      color: var(--paper);
+      background: transparent;
+      transition: border-color .2s, background .2s, color .2s, transform .2s
+    }
+
+    .card-btn:hover {
+      border-color: var(--acid);
       color: var(--acid);
-      transform: translate(3px, -3px)
+      transform: translateY(-1px)
     }
 
-    .project.no-link {
-      cursor: default
+    .card-btn.primary {
+      background: var(--acid);
+      border-color: var(--acid);
+      color: var(--bg);
+      font-weight: 500
     }
 
-    .project.no-link:hover {
-      padding-left: 3px;
-      background: transparent
+    .card-btn.primary:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--bg)
     }
 
-    .project.no-link .project-arrow {
-      font-size: 11px;
-      font-family: var(--mono)
-    }
-
-    .project.no-link:hover .project-arrow {
+    .private-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font: 10.5px var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
       color: var(--muted);
-      transform: none
+      padding: 7px 0
+    }
+
+    .private-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted)
+    }
+
+    .project-fade {
+      animation: cardIn .35s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .projects-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font: 10.5px var(--mono);
+      color: var(--muted)
+    }
+
+    .projects-footer a {
+      color: var(--acid);
+      text-decoration: none
+    }
+
+    .projects-footer a:hover {
+      text-decoration: underline
     }
 
     .skills {
@@ -551,24 +831,13 @@
         gap: 35px
       }
 
-      .project {
-        grid-template-columns: 40px 1fr 24px;
-        gap: 12px
+      .project-grid,
+      .project-grid.compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
       }
 
-      .project-desc {
-        grid-column: 2/3;
-        grid-row: 2
-      }
-
-      .project-kind {
-        grid-column: 2/3;
-        grid-row: 3
-      }
-
-      .project-arrow {
-        grid-column: 3;
-        grid-row: 1
+      .project-grid.featured {
+        grid-template-columns: 1fr
       }
 
       .skills {
@@ -637,16 +906,20 @@
         font-size: 46px
       }
 
-      .project {
-        padding: 18px 0
+      .project-grid,
+      .project-grid.featured,
+      .project-grid.compact {
+        grid-template-columns: 1fr
       }
 
-      .project-name {
-        font-size: 18px
+      .project-card,
+      .project-card.is-featured {
+        padding: 20px
       }
 
-      .project-desc {
-        font-size: 11px
+      .filter-tab {
+        font-size: 10px;
+        padding: 8px 11px
       }
 
       .skills {
@@ -725,7 +998,7 @@
               integrations. Based in Buldhana, Maharashtra; open to remote and relocation.</p>
             <div class="facts">
               <div class="fact"><strong>3+</strong><span>Internships</span></div>
-              <div class="fact"><strong>9+</strong><span>Projects</span></div>
+              <div class="fact"><strong>20+</strong><span>Repositories</span></div>
               <div class="fact"><strong>2023</strong><span>Started B.E.</span></div>
             </div>
           </div>
@@ -736,44 +1009,18 @@
       <div class="wrap reveal">
         <div class="section-head">
           <div>
-            <div class="eyebrow">02 / Selected builds</div>
+            <div class="eyebrow">02 / Selected builds &amp; repos</div>
             <h2>Things I’ve made.</h2>
           </div>
-          <p class="section-note">A few experiments and shipped projects. Each one taught me something new about
-            building for people.</p>
+          <p class="section-note">Flagship builds, hackathon winners, experiments, and utilities across AI, systems,
+            IoT, and the web.</p>
         </div>
-        <div class="project-list">
-          <a class="project" href="https://github.com/ShlokRathi29/Keyboard_analyser" target="_blank"
-            rel="noopener noreferrer"><span class="project-num">01</span><span class="project-name">Keyboard
-              Analyzer</span><span class="project-desc">A desktop tool for real-time keyboard activity analysis,
-              background tracking, and local insights.</span><span class="project-kind">Python · Electron</span><span
-              class="project-arrow">↗</span></a>
-          <a class="project" href="https://github.com/ShlokRathi29/Colour-matcher" target="_blank"
-            rel="noopener noreferrer"><span class="project-num">02</span><span class="project-name">ML Shade
-              Matcher</span><span class="project-desc">Image-based shade prediction, from preprocessing and feature
-              extraction to a live Streamlit demo.</span><span class="project-kind">ML · OpenCV</span><span
-              class="project-arrow">↗</span></a>
-          <a class="project" href="https://github.com/aadharwadvss/Aadharwad_newspaper" target="_blank"
-            rel="noopener noreferrer"><span class="project-num">03</span><span class="project-name">Newspaper
-              Platform</span><span class="project-desc">A publishing platform with category filtering, content APIs,
-              MongoDB, and a responsive React frontend.</span><span class="project-kind">Full stack</span><span
-              class="project-arrow">↗</span></a>
-          <div class="project no-link"><span class="project-num">04</span><span
-              class="project-name">CreatorGear</span><span class="project-desc">A creator equipment platform with an
-              admin dashboard, multi-link management, and role-based access.</span><span class="project-kind">React ·
-              Supabase</span><span class="project-arrow">IN PROGRESS</span></div>
-          <div class="project no-link"><span class="project-num">05</span><span class="project-name">GridGuard
-              AI</span><span class="project-desc">Industrial equipment monitoring that classifies risk, sends alerts,
-              and helps explain faults.</span><span class="project-kind">ML · IoT</span><span
-              class="project-arrow">EXPLORE SOON</span></div>
-          <div class="project no-link"><span class="project-num">06</span><span
-              class="project-name">CodeForge</span><span class="project-desc">An academic support concept combining mood
-              tracking, faculty workflows, and an AI companion.</span><span class="project-kind">AI ·
-              Product</span><span class="project-arrow">EXPLORE SOON</span></div>
+        <div class="project-controls" role="tablist" aria-label="Filter projects by category" id="project-tabs"></div>
+        <div id="projects-container" aria-live="polite"></div>
+        <div class="projects-footer">
+          <span>Public repos link directly to GitHub. Private repos are available as demos on request.</span>
+          <a href="https://github.com/ShlokRathi29" target="_blank" rel="noopener noreferrer">github.com/ShlokRathi29 ↗</a>
         </div>
-        <p class="mono" style="color:var(--muted);font-size:10px;margin-top:18px">More experiments live on <a
-            href="https://github.com/ShlokRathi29" target="_blank" rel="noopener noreferrer"
-            style="color:var(--acid)">GitHub ↗</a></p>
       </div>
     </section>
     <section class="section" id="stack">
@@ -829,6 +1076,355 @@
       const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target) } }), { threshold: .12 }); document.querySelectorAll('.reveal').forEach(el => io.observe(el));
       document.getElementById('year').textContent = new Date().getFullYear();
       if (matchMedia('(pointer:fine)').matches) document.addEventListener('pointermove', e => { document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px') }, { passive: true });
+
+      const CATEGORIES = [
+        { id: 'all', label: 'All' },
+        { id: 'featured', label: 'Featured' },
+        { id: 'ai', label: 'AI, Data & CV' },
+        { id: 'iot', label: 'IoT, Systems & Hackathons' },
+        { id: 'web', label: 'Web, Tools & Mobile' },
+        { id: 'portfolio', label: 'Freelance & Utilities' },
+        { id: 'live', label: 'Live Demos' }
+      ];
+
+      const PROJECTS = [
+        // AI, Data Science & Computer Vision
+        {
+          name: 'Twiggy',
+          category: 'ai',
+          categoryLabel: 'AI & Data',
+          stack: ['TypeScript'],
+          visibility: 'public',
+          featured: true,
+          desc: 'Built for the India AI Open Challenge.',
+          github: 'https://github.com/ShlokRathi29/Twiggy',
+          live: 'https://twiggy-five.vercel.app'
+        },
+        {
+          name: 'Medicine_OCR_System',
+          category: 'ai',
+          categoryLabel: 'Computer Vision',
+          stack: ['Python', 'OCR'],
+          visibility: 'public',
+          featured: true,
+          desc: 'College mini project focused on optical character recognition (OCR) for extracting medicine details.',
+          github: 'https://github.com/ShlokRathi29/Medicine_OCR_System'
+        },
+        {
+          name: 'India-crime-analysis',
+          category: 'ai',
+          categoryLabel: 'Data Analysis',
+          stack: ['Python'],
+          visibility: 'public',
+          desc: 'Data analysis project exploring crime trends and datasets across India.',
+          github: 'https://github.com/ShlokRathi29/India-crime-analysis'
+        },
+        {
+          name: 'Broker-data',
+          category: 'ai',
+          categoryLabel: 'Data Processing',
+          stack: ['Python'],
+          visibility: 'public',
+          desc: 'Python project for handling, analyzing, and processing broker data.',
+          github: 'https://github.com/ShlokRathi29/Broker-data'
+        },
+        {
+          name: 'midas-voice-agent',
+          category: 'ai',
+          categoryLabel: 'Voice AI',
+          stack: ['Voice Agent', 'Fork'],
+          visibility: 'private',
+          tier: 'utility',
+          desc: 'Voice agent project forked from raunakinnani05-oss/midas-voice-agent.'
+        },
+
+        // IoT, Systems, Security & Hackathons
+        {
+          name: 'fusion-2026-iot01-siemens',
+          category: 'iot',
+          categoryLabel: 'IoT · Hackathon',
+          stack: ['TypeScript', 'IoT'],
+          visibility: 'public',
+          featured: true,
+          fork: true,
+          desc: 'Fusion 2026 Hackathon (IoT domain, Siemens PS IOT-01): Predictive failure detection for smart grid substations, built at Smt. Kashibai Navle College of Engineering, Pune.',
+          github: 'https://github.com/ShlokRathi29/fusion-2026-iot01-siemens'
+        },
+        {
+          name: 'zoho-os',
+          category: 'iot',
+          categoryLabel: 'Systems · OS',
+          stack: ['C', 'Kernel'],
+          visibility: 'public',
+          featured: true,
+          fork: true,
+          desc: 'Minimal Linux kernel featuring core OS components including drivers, memory management, and a basic shell.',
+          github: 'https://github.com/ShlokRathi29/zoho-os'
+        },
+        {
+          name: 'codeforge',
+          category: 'iot',
+          categoryLabel: 'Hackathon',
+          stack: ['TypeScript'],
+          visibility: 'public',
+          winner: true,
+          fork: true,
+          desc: 'Hackathon-winning project forked from UnsettledAverage73/fusion-hackathon.',
+          github: 'https://github.com/ShlokRathi29/codeforge',
+          live: 'https://pingu-beta.vercel.app'
+        },
+        {
+          name: 'predictive_maintainance_system',
+          category: 'iot',
+          categoryLabel: 'Hackathon · Systems',
+          stack: ['C++'],
+          visibility: 'public',
+          desc: 'Hackathon project implementing a predictive maintenance system in C++.',
+          github: 'https://github.com/ShlokRathi29/predictive_maintainance_system'
+        },
+        {
+          name: 'AES-256',
+          category: 'iot',
+          categoryLabel: 'Security',
+          stack: ['TypeScript', 'Cryptography'],
+          visibility: 'public',
+          desc: 'Implementation and tooling around AES-256 encryption.',
+          github: 'https://github.com/ShlokRathi29/AES-256'
+        },
+
+        // Web Apps, Tools & Mobile
+        {
+          name: 'Keyboard_analyser',
+          category: 'web',
+          categoryLabel: 'Tool · Desktop',
+          stack: ['JavaScript', 'MIT License'],
+          visibility: 'public',
+          featured: true,
+          stars: 8,
+          desc: 'Most-starred public repository; a JavaScript-based keyboard analysis tool.',
+          github: 'https://github.com/ShlokRathi29/Keyboard_analyser'
+        },
+        {
+          name: 'Silver_public',
+          category: 'web',
+          categoryLabel: 'Web Platform',
+          stack: ['TypeScript'],
+          visibility: 'public',
+          featured: true,
+          stars: 1,
+          desc: 'CreatorGear — a platform where creators can discover and explore gear.',
+          github: 'https://github.com/ShlokRathi29/Silver_public',
+          live: 'https://creatorgear-public.onrender.com/'
+        },
+        {
+          name: 'Silver',
+          category: 'web',
+          categoryLabel: 'Backend · Platform',
+          stack: ['TypeScript', 'Database'],
+          visibility: 'public',
+          stars: 1,
+          desc: 'Database read and write platform supporting authentication and database queries for CreatorGear.',
+          github: 'https://github.com/ShlokRathi29/Silver',
+          live: 'https://silver-6rxd.onrender.com/'
+        },
+        {
+          name: 'Videoandchat',
+          category: 'web',
+          categoryLabel: 'Web App',
+          stack: ['JavaScript'],
+          visibility: 'public',
+          desc: 'Web application for real-time video and chat communication.',
+          github: 'https://github.com/ShlokRathi29/Videoandchat'
+        },
+        {
+          name: 'Map_run',
+          category: 'web',
+          categoryLabel: 'Mobile · Android',
+          stack: ['Kotlin', 'Maps'],
+          visibility: 'public',
+          desc: 'Android/Kotlin app involving maps and running/route tracking.',
+          github: 'https://github.com/ShlokRathi29/Map_run'
+        },
+        {
+          name: 'Colour-matcher',
+          category: 'web',
+          categoryLabel: 'Web Tool',
+          stack: ['JavaScript'],
+          visibility: 'public',
+          desc: 'Personal JavaScript project for matching colors.',
+          github: 'https://github.com/ShlokRathi29/Colour-matcher',
+          live: 'https://colour-matcher-dx2u7kdc7-shlokrathi29s-projects.vercel.app/'
+        },
+        {
+          name: 'uaiapi',
+          category: 'web',
+          categoryLabel: 'API · Utility',
+          stack: ['API'],
+          visibility: 'public',
+          tier: 'utility',
+          desc: 'Backend API repository paired with the UAIweb frontend.',
+          github: 'https://github.com/ShlokRathi29/uaiapi'
+        },
+        {
+          name: 'UAIweb',
+          category: 'web',
+          categoryLabel: 'Web Frontend',
+          stack: ['TypeScript'],
+          visibility: 'private',
+          tier: 'utility',
+          desc: 'Web frontend repository paired with uaiapi.'
+        },
+        {
+          name: 'To-Do',
+          category: 'web',
+          categoryLabel: 'Utility',
+          stack: ['Task App'],
+          visibility: 'private',
+          tier: 'utility',
+          desc: 'Task management project.'
+        },
+
+        // Portfolio, Freelance & Internship Work
+        {
+          name: 'Close-to-nature',
+          category: 'portfolio',
+          categoryLabel: 'Freelance',
+          stack: ['HTML'],
+          visibility: 'public',
+          featured: true,
+          desc: 'Freelance web project built with HTML.',
+          github: 'https://github.com/ShlokRathi29/Close-to-nature',
+          live: 'https://close-to-nature.vercel.app'
+        },
+        {
+          name: 'Clock',
+          category: 'portfolio',
+          categoryLabel: 'Utility',
+          stack: ['HTML'],
+          visibility: 'public',
+          tier: 'utility',
+          desc: 'Lightweight HTML digital clock project.',
+          github: 'https://github.com/ShlokRathi29/Clock',
+          live: 'https://digitalclock-black.vercel.app'
+        }
+      ];
+
+      const tabsEl = document.getElementById('project-tabs');
+      const containerEl = document.getElementById('projects-container');
+      let activeFilter = 'all';
+
+      function matchesFilter(project, filterId) {
+        if (filterId === 'all') return true;
+        if (filterId === 'featured') return Boolean(project.featured);
+        if (filterId === 'live') return Boolean(project.live);
+        return project.category === filterId;
+      }
+
+      function renderCard(p, index) {
+        const isPrivate = p.visibility === 'private';
+        const classes = ['project-card', 'project-fade'];
+        if (p.featured) classes.push('is-featured');
+        if (isPrivate) classes.push('is-private');
+
+        const flags = [];
+        if (p.winner) flags.push('<span class="flag winner">🏆 Winner</span>');
+        if (p.featured) flags.push('<span class="flag featured">Featured</span>');
+        if (p.live) flags.push('<span class="flag live">Live</span>');
+        if (isPrivate) flags.push('<span class="flag private">Private</span>');
+        if (p.stars) flags.push(`<span class="flag">★ ${p.stars}</span>`);
+        if (p.fork && !p.stack.includes('Fork')) flags.push('<span class="flag">Fork</span>');
+
+        const pills = p.stack.map(s => `<span class="tech-pill">${s}</span>`).join('');
+
+        const actions = [];
+        if (p.live) {
+          actions.push(`<a class="card-btn primary" href="${p.live}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>`);
+        }
+        if (isPrivate) {
+          actions.push('<span class="private-label"><span class="private-dot" aria-hidden="true"></span>Private / Demo on Request</span>');
+        } else if (p.github) {
+          actions.push(`<a class="card-btn" href="${p.github}" target="_blank" rel="noopener noreferrer">View Code ↗</a>`);
+        }
+
+        const delay = reduce ? 0 : Math.min(index * 35, 280);
+        return `
+          <article class="${classes.join(' ')}" style="animation-delay:${delay}ms">
+            <div class="card-top">
+              <span class="card-cat">${p.categoryLabel}</span>
+              <div class="card-flags">${flags.join('')}</div>
+            </div>
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="tech-row">${pills}</div>
+            <div class="card-actions">${actions.join('')}</div>
+          </article>
+        `;
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = CATEGORIES.map(cat => {
+          const count = PROJECTS.filter(p => matchesFilter(p, cat.id)).length;
+          const selected = cat.id === activeFilter;
+          return `<button type="button" class="filter-tab" role="tab" aria-selected="${selected}" data-filter="${cat.id}">${cat.label}<span class="tab-count">${count}</span></button>`;
+        }).join('');
+
+        tabsEl.querySelectorAll('.filter-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.dataset.filter;
+            renderTabs();
+            renderProjects();
+          });
+        });
+      }
+
+      function renderProjects() {
+        if (activeFilter === 'all') {
+          const featured = PROJECTS.filter(p => p.featured);
+          const core = PROJECTS.filter(p => !p.featured && p.tier !== 'utility');
+          const utilities = PROJECTS.filter(p => !p.featured && p.tier === 'utility');
+
+          containerEl.innerHTML = `
+            <div class="project-group">
+              <div class="group-header">
+                <h3 class="group-title">Featured Projects</h3>
+                <span class="group-sub">${featured.length} highlights</span>
+              </div>
+              <div class="project-grid featured">${featured.map((p, i) => renderCard(p, i)).join('')}</div>
+            </div>
+            <div class="project-group">
+              <div class="group-header">
+                <h3 class="group-title">More Public Repositories</h3>
+                <span class="group-sub">${core.length} builds</span>
+              </div>
+              <div class="project-grid">${core.map((p, i) => renderCard(p, i)).join('')}</div>
+            </div>
+            <div class="project-group">
+              <div class="group-header">
+                <h3 class="group-title muted">Utilities &amp; Private Repositories</h3>
+                <span class="group-sub">${utilities.length} repos</span>
+              </div>
+              <div class="project-grid compact">${utilities.map((p, i) => renderCard(p, i)).join('')}</div>
+            </div>
+          `;
+          return;
+        }
+
+        const filtered = PROJECTS.filter(p => matchesFilter(p, activeFilter));
+        const gridClass = activeFilter === 'featured' ? 'project-grid featured' : 'project-grid';
+        const label = CATEGORIES.find(c => c.id === activeFilter)?.label || 'Projects';
+        containerEl.innerHTML = `
+          <div class="project-group">
+            <div class="group-header">
+              <h3 class="group-title">${label}</h3>
+              <span class="group-sub">${filtered.length} ${filtered.length === 1 ? 'project' : 'projects'}</span>
+            </div>
+            <div class="${gridClass}">${filtered.map((p, i) => renderCard(p, i)).join('')}</div>
+          </div>
+        `;
+      }
+
+      renderTabs();
+      renderProjects();
     })();
   </script>
 </body>
